@@ -41,7 +41,6 @@ const PX = (() => {
     party(x, t) { R(x - 6, t - 3, 12, 3, '#6FC3B2'); R(x - 4, t - 6, 8, 3, '#F6C445'); R(x - 2, t - 9, 4, 3, '#6FC3B2'); R(x - 1, t - 12, 3, 3, '#F28BA8'); },
     cap(x, t) { R(x - 10, t - 5, 20, 5, '#3E6FD1'); R(x - 7, t - 7, 14, 2, '#3E6FD1'); R(x + 8, t - 2, 9, 2, '#2D56A8'); },
     sun(x, t) { R(x - 17, t - 2, 34, 2, '#E9C46A'); R(x - 8, t - 8, 16, 6, '#F4D98B'); R(x - 8, t - 4, 16, 2, '#D8344A'); },
-    beret(x, t) { R(x - 12, t - 3, 24, 3, '#2B2B40'); R(x - 9, t - 6, 21, 3, '#2B2B40'); R(x + 1, t - 8, 2, 2, '#2B2B40'); },
     grad(x, t) { R(x - 7, t - 4, 14, 4, '#2B2B40'); R(x - 14, t - 6, 28, 2, K); R(x + 11, t - 5, 1, 7, '#F6C445'); R(x + 10, t + 2, 3, 2, '#F6C445'); },
     crown(x, t) { R(x - 9, t - 4, 18, 4, '#F6C445'); [-9, -2, 6].forEach(d => R(x + d, t - 8, 3, 4, '#F6C445')); R(x - 1, t - 3, 2, 2, '#D8344A'); },
     gran(x, t) { R(x - 5, t - 9, 10, 5, '#DAD7E0'); R(x - 13, t - 4, 26, 5, '#DAD7E0'); R(x - 14, t - 1, 3, 6, '#DAD7E0'); R(x + 11, t - 1, 3, 6, '#DAD7E0'); HAT.specs(x, t); },
@@ -76,8 +75,6 @@ const PX = (() => {
     (x, y) => { R(x, y, 5, 3, '#4FA36B'); R(x + 2, y + 3, 1, 3, '#CFE8B9'); },
     (x, y) => { R(x, y, 7, 2, '#F28B45'); R(x + 7, y, 2, 1, '#4FA36B'); }
   ];
-  const pizza = (x, y) => { R(x, y, 11, 2, '#C98343'); R(x + 1, y + 2, 9, 2, '#F6C445'); R(x + 2, y + 4, 7, 2, '#F6C445'); R(x + 4, y + 6, 4, 2, '#F6C445'); R(x + 5, y + 8, 2, 1, '#F6C445'); R(x + 3, y + 2, 2, 2, '#D8344A'); R(x + 6, y + 4, 2, 2, '#D8344A'); };
-  const apple = (x, y) => { R(x + 1, y + 2, 8, 6, '#D8344A'); R(x, y + 3, 10, 4, '#D8344A'); R(x + 2, y + 8, 6, 1, '#B3263A'); R(x + 5, y - 1, 1, 3, '#6B4327'); R(x + 6, y - 1, 3, 2, '#4FA36B'); R(x + 2, y + 3, 1, 2, '#F6A3AE'); };
 
   /* The meatball game on the last idea slide */
   let game = null;
@@ -134,17 +131,18 @@ const PX = (() => {
         if (ph === 'done') { R(x + 22, top - 9, 13, 3, '#F6C445'); R(x + 24, top - 10, 3, 2, '#4FA36B'); R(x + 29, top - 10, 3, 2, '#D8344A'); for (let i = 0; i < 3; i++) R(x + 24 + i * 4 + Math.round(Math.sin(T * 4 + i)), top - 14 - (T * 5 + i * 2) % 6, 1, 3, WH); }
       }
     },
-    balance: {
+    bill: {
       flood: '#2C9C93', draw() {
-        sky(['#8EDCD0', '#A8E6D6', '#C6F0DF']); cloud(T * 3, 6); cloud(T * 2 + 60, 15);
-        R(0, G - 13, W, 13, '#58BDAE'); for (let x = -4; x < W; x += 22) { R(x, G - 19 - rnd(x) * 8, 15, 30, '#58BDAE'); R(x + 3, G - 15, 2, 2, '#8EDCD0'); R(x + 9, G - 15, 2, 2, '#8EDCD0'); }
+        R(0, 0, W, G, '#BDEBE1'); for (let x = 0; x < W; x += 14) R(x, 0, 7, G, '#CBF2E9');
         floor('#2C9C93', '#24857D');
-        const y = G < 40 ? G - 2 : G - 8, amp = ph === 'ask' ? 3 : ph === 'work' ? 5 : .6, tilt = still ? 0 : Math.sin(T * 3) * amp;
-        R(M - 46, y, 3, H, '#6B4327'); R(M + 43, y, 3, H, '#6B4327'); R(M - 45, y, 90, 1, K);
-        const top = bot(M, y, { look: Math.sign(tilt) * 1, eyes: ph === 'done' ? 'joy' : '', walk: ph === 'work' });
-        for (let i = -34; i <= 34; i++) R(M + i, top + 9 + tilt * i / 17, 1, 2, '#8A5A2B');
-        pizza(M + 29, top + tilt * 2); apple(M - 40, top - tilt * 2);
-        if (ph === 'done') { spark(M - 24, top - 4); spark(M + 24, top - 7); }
+        const x = M + 6, a = pt(), done = ph === 'done', o = still ? 0 : ph === 'work' ? T * 38 : ph === 'ask' ? T * 7 : 0;
+        R(x + 2, 0, 28, G - 3, '#8FCFC3'); R(x, 0, 28, G - 4, WH); R(x - 5, G - 5, 38, 5, WH); R(x - 5, G - 1, 38, 1, '#A9C9C4'); R(x + 31, G - 7, 5, 6, '#DCE9E6');
+        for (let i = -1; i < G / 6; i++) { const n = i - Math.floor(o / 6), y = i * 6 + o % 6 + 3; if (y > G - 9) continue; R(x + 3, y, 9 + rnd(n + 60) * 6, 2, '#9FB4B0'); R(x + 20, y, 5, 2, '#5F7F7A'); }
+        if (done) [0, 1, 2].forEach(i => { const k = ease((a - .15 - i * .22) / .2), y = G - 41 + i * 12; if (y < 3) return; if (k > 0) { R(x - 2, y - 2, 32, 7, '#FFE1DA'); R(x + 3, y, 11, 2, '#C98A7C'); R(x + 20, y, 5, 2, '#D8344A'); R(x, y + .5, 28 * k, 2, '#D8344A'); } });
+        const b = M - 19, top = bot(b, G, { hat: 'specs', look: 2, arms: done ? 'up' : 'right', eyes: done ? 'joy' : '' });
+        if (!done) { const s = ph === 'work' ? Math.floor(T * 9) % 2 : 0, sx = b + 17, sy = top - 5; R(sx, sy + 3 - s, 9, 2, '#7E909E'); R(sx, sy + 5 + s, 9, 2, '#7E909E'); R(sx - 3, sy + 1 - s, 4, 4, '#D8344A'); R(sx - 3, sy + 6 + s, 4, 4, '#D8344A'); }
+        const c1 = done ? Math.min(7, Math.floor(a * 7)) : 0; for (let i = 0; i < c1; i++) { R(b - 32, G - 2 - i * 3, 11, 3, '#F6C445'); R(b - 32, G - i * 3, 11, 1, '#C98F1E'); }
+        if (c1) spark(b - 27, G - 7 - c1 * 3);
       }
     },
     gym: {
@@ -271,7 +269,7 @@ const PX = (() => {
         const bw = 56, bh = 32, bx = M - 9, by = G - bh - 7; R(bx + 8, G - 7, 3, 7, '#8A5A2B'); R(bx + bw - 11, G - 7, 3, 7, '#8A5A2B'); R(bx, by, bw, bh, '#D9962A'); R(bx + 3, by + 3, bw - 6, bh - 6, '#0B1F3A');
         for (let i = 0; i < 14; i++) { const on = (i + Math.floor(T * 5)) % 2; R(bx + 1 + i * 4, by + 1, 1, 1, on ? '#FFF6D8' : '#8A5A2B'); R(bx + 1 + i * 4, by + bh - 2, 1, 1, on ? '#8A5A2B' : '#FFF6D8'); }
         for (let i = 0; i < 4; i++) { const x = bx + 5 + (i % 2) * 24, y = by + 5 + (i >> 1) * 12, up = i < api.open; R(x, y, 22, 10, up ? '#F6C445' : '#2F6BE0'); if (up) { R(x + 3, y + 4, 10, 2, K); R(x + 16, y + 3, 3, 4, K); } else text(i + 1, x + 9, y + 3, WH); }
-        const x = M - 28, joy = ph === 'done', top = bot(x, G, { arms: joy && pt() < 1.2 ? 'up' : 'right', eyes: joy ? 'joy' : '', look: 1, hat: 'party' });
+        const x = M - 28, joy = ph === 'done', top = bot(x, G, { arms: joy && pt() < 1.2 ? 'up' : 'right', eyes: joy ? 'joy' : '', look: 1, hat: api.hat || 'party' });
         R(x - 4, top + 11, 3, 4, '#D8344A'); R(x + 1, top + 11, 3, 4, '#D8344A'); R(x - 1, top + 12, 2, 2, '#8E2140'); R(x + 17, top - 5, 2, 5, K); R(x + 16, top - 9, 4, 4, '#D9DDE3');
         if (joy && pt() < 1.6 && api.open) confetti(26, pt() * 1.2);
       }
@@ -283,14 +281,6 @@ const PX = (() => {
         const h = Math.min(42, G - 5), x = M + 4, y = G - h, n = still ? 3 : Math.floor(T * 1.4) % 5; R(x + 2, y + 2, 38, h - 2, '#D96F8E'); R(x, y, 38, h, WH); R(x, y, 38, 6, '#3E6FE0'); R(x + 3, y + 2, 16, 2, WH);
         const rowsN = h < 36 ? 2 : 3; for (let i = 0; i < rowsN; i++) { const ry = y + 9 + i * Math.floor((h - 10) / rowsN), on = i < n; R(x + 4, ry, 7, 7, on ? '#4FA36B' : '#C9D6E6'); if (!on) R(x + 5, ry + 1, 5, 5, WH); else { R(x + 5, ry + 3, 2, 2, WH); R(x + 6, ry + 4, 2, 2, WH); R(x + 8, ry + 2, 2, 2, WH); } R(x + 14, ry + 2, [18, 14, 20][i], 2, '#8FA0AD'); }
         const top = bot(M - 22, G, { arms: 'right', look: 2, eyes: n > 2 ? 'joy' : '' }), w = still ? 0 : Math.floor(T * 5) % 2; R(M - 5, top - 6 + w, 2, 9, '#F6C445'); R(M - 5, top - 8 + w, 2, 2, '#D8344A'); R(M - 5, top + 3 + w, 2, 1, K);
-      }
-    },
-    stage: {
-      flood: '#8E2140', draw() {
-        R(0, 0, W, G, '#4A1026'); for (let x = 0; x < W; x += 8) { const e = Math.abs(x - M) > 30; R(x, 0, 5, e ? G : 9 + (x % 16 ? 0 : 3), '#C2304F'); R(x + 5, 0, 3, e ? G : 7, '#9E2440'); }
-        c.globalAlpha = .2; for (let i = 0; i < G; i += 2) R(M - 5 - i * .42, i, 10 + i * .84, 2, '#FFF3B0'); c.globalAlpha = 1;
-        floor('#8E2140', '#D9962A'); R(0, G + 1, W, 1, '#6E1730');
-        const hs = ['chef', 'sun', 'beret', 'grad', 'cap', 'crown', 'party'], hop = still ? 0 : Math.max(0, .3 - pt()) * 22; bot(M, G - hop, { hat: api.hat || hs[Math.floor(T / 1.1) % hs.length], arms: pt() < .5 ? 'up' : 'wave', eyes: 'joy' }); if (pt() < .7) { spark(M - 24, G - 26); spark(M + 24, G - 30); }
       }
     },
     phone: {
