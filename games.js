@@ -1,5 +1,5 @@
 'use strict';
-/* The game maker: nine games, twelve topics, one prompt. */
+/* The game maker (nine games, twelve topics, one prompt) and the widget maker. */
 window.GAMES = (() => {
   const LIST = [
     { name: 'Family Feud', who: '2 teams', hat: 'party',
@@ -51,5 +51,17 @@ window.GAMES = (() => {
       `Make it one HTML file I can play by touch on my phone or iPad, upright or sideways. Big buttons, and text I can read from across the room. Animate the big moments, add short sound effects with a mute button, and end with a winner screen and Play again. ` +
       `${fam ? 'Use only what I tell you about us.' : 'Use real, specific, correct facts, easy ones first, with a few surprises.'} No purple gradients, no emoji for pictures, no long instructions. It has to work in Safari on an iPhone, so no 3D card flips, and never put a hidden answer on the page until it is revealed. Before you show me, test it start to finish and fix anything broken, cut off or too small.`;
   };
-  return { LIST, TOPICS, prompt };
+  const WIDGET = [
+    ['Running', 'my running. Show the days until my race, this week as seven bars, and today\'s run. One button marks today done.'],
+    ['Water', 'drinking more water. Show how many glasses I\'ve had out of my goal, as glasses that fill up. One button adds a glass and a small one takes it back. It starts again every morning.'],
+    ['My team', 'my favourite sports team. Show the next game, who they play and what time that is here, then the last score. Get it live from a free public website.'],
+    ['Who to call', 'the people I should call more often. Show each name and how long it\'s been, longest first. A button beside each name marks that I called today.'],
+    ['What to wear', 'what to wear today. Use the forecast for my city to show coat or jacket, boots or shoes, and umbrella or not, with the high and the low.'],
+    ['Countdown', 'a day I\'m looking forward to. Show the days left, huge, with a simple drawing that suits it. Make it look more excited as the day gets close.'],
+    ['Habits', 'three small things I want to do every day. I tick each one, and it shows my last 30 days as a row of dots.'],
+    ['New word', 'learning a language. Show one new word a day, how to say it and what it means. A button shows another one.'],
+    ['Garbage day', 'garbage day. Show which bins go out next and on which night, drawn in their real colours. A button marks them as out.']
+  ];
+  const widget = n => `Make me a home screen widget for ${WIDGET[n][1]}\n\nThe look: one big thing I can read at a glance, very few words, two or three strong colours that suit it. No purple gradients and no emoji.\n\nFirst ask me what you need to know, all in one message. Then build it and tell me how to put it on my home screen.`;
+  return { LIST, TOPICS, prompt, WIDGET, widget };
 })();

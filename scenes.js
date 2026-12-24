@@ -131,6 +131,24 @@ const PX = (() => {
         if (ph === 'done') { R(x + 22, top - 9, 13, 3, '#F6C445'); R(x + 24, top - 10, 3, 2, '#4FA36B'); R(x + 29, top - 10, 3, 2, '#D8344A'); for (let i = 0; i < 3; i++) R(x + 24 + i * 4 + Math.round(Math.sin(T * 4 + i)), top - 14 - (T * 5 + i * 2) % 6, 1, 3, WH); }
       }
     },
+    apps: {
+      flood: '#D3A0E6', draw() {
+        R(0, 0, W, G, '#F0DCF8'); for (let i = 0; i < W; i += 16) for (let y = (i / 16 % 2) * 8; y < G; y += 16) { R(i + 3, y + 5, 7, 1, '#E3C4F0'); R(i + 6, y + 2, 1, 7, '#E3C4F0'); }
+        floor('#D3A0E6', '#B67FCB');
+        const icon = [
+          (x, y) => { R(x, y, 12, 12, WH); R(x, y, 12, 4, '#D8344A'); R(x + 3, y + 6, 2, 2, K); R(x + 7, y + 6, 2, 2, K); R(x + 3, y + 9, 2, 1, K); },
+          (x, y) => { R(x, y, 12, 12, '#3DB565'); R(x + 2, y + 3, 8, 5, WH); R(x + 3, y + 8, 2, 2, WH); },
+          (x, y) => { R(x, y, 12, 12, '#F6C445'); R(x + 4, y + 2, 4, 5, K); R(x + 3, y + 7, 6, 1, K); R(x + 5, y + 9, 2, 1, K); },
+          (x, y) => { R(x, y, 12, 12, '#3E6FE0'); R(x + 4, y + 2, 4, 4, WH); R(x + 5, y + 6, 2, 3, WH); R(x + 5, y + 3, 2, 2, '#3E6FE0'); }
+        ];
+        const work = ph === 'work', done = ph === 'done', top = bot(M, G, { arms: work ? (Math.floor(T * 6) % 2 ? 'left' : 'right') : done ? 'up' : 'down', look: work ? Math.round(Math.sin(T * 6) * 2) : 0, eyes: done ? 'joy' : '' });
+        icon.forEach((f, i) => {
+          if (work) { const k = (T * .75 + i / 4) % 1; return f(M - 6 + Math.cos(k * Math.PI) * 27, top - 1 - Math.sin(k * Math.PI) * 21); }
+          const s = i < 2 ? -1 : 1, x = M - 6 + s * (i % 2 ? 41 : 28), b = done && !still ? Math.round(Math.sin(T * 3 + i * 1.6) * 2) : 0; f(x, G - 12 - (done ? 5 + b : 0));
+          if (done) { R(x + 9, G - 20 - b, 6, 6, '#2F9E63'); R(x + 10, G - 17 - b, 1, 1, WH); R(x + 11, G - 16 - b, 1, 1, WH); R(x + 12, G - 18 - b, 1, 2, WH); }
+        });
+      }
+    },
     bill: {
       flood: '#2C9C93', draw() {
         R(0, 0, W, G, '#BDEBE1'); for (let x = 0; x < W; x += 14) R(x, 0, 7, G, '#CBF2E9');
@@ -143,6 +161,25 @@ const PX = (() => {
         if (!done) { const s = ph === 'work' ? Math.floor(T * 9) % 2 : 0, sx = b + 17, sy = top - 5; R(sx, sy + 3 - s, 9, 2, '#7E909E'); R(sx, sy + 5 + s, 9, 2, '#7E909E'); R(sx - 3, sy + 1 - s, 4, 4, '#D8344A'); R(sx - 3, sy + 6 + s, 4, 4, '#D8344A'); }
         const c1 = done ? Math.min(7, Math.floor(a * 7)) : 0; for (let i = 0; i < c1; i++) { R(b - 32, G - 2 - i * 3, 11, 3, '#F6C445'); R(b - 32, G - i * 3, 11, 1, '#C98F1E'); }
         if (c1) spark(b - 27, G - 7 - c1 * 3);
+      }
+    },
+    widgets: {
+      flood: '#A9CF46', draw() {
+        R(0, 0, W, G, '#DCEFA9'); for (let y = 3; y < G - 4; y += 13) for (let x = M % 13 - 13; x < W; x += 13) R(x, y, 9, 9, '#CDE58E');
+        floor('#A9CF46', '#86AB2C');
+        const a = pt(), done = ph === 'done', p = ph === 'ask' ? 0 : done ? 1 : Math.min(1, a / 1.5), F0 = ['#14284F', '#0A5F78', '#C2304F'];
+        for (let i = 0; i < 3; i++) {
+          const x = M - 11 + i * 20, k = done ? 1 : Math.max(0, Math.min(1, p * 3 - i)), pick = done && api.tone === i, y0 = G - 23 - (pick ? 3 : 0), y = y0 - (1 - ease(k)) * 34;
+          if (k < 1) { [0, 5, 10, 15].forEach(d => { R(x + d, G - 23, 3, 1, '#86AB2C'); R(x + d, G - 4, 3, 1, '#86AB2C'); }); [0, 5, 10, 15].forEach(d => { R(x, G - 23 + d, 1, 3, '#86AB2C'); R(x + 17, G - 23 + d, 1, 3, '#86AB2C'); }); }
+          if (!k) continue;
+          R(x + 1, y, 16, 20, F0[i]); R(x, y + 1, 18, 18, F0[i]);
+          if (i === 0) for (let b = 0; b < 5; b++) { const h = 3 + rnd(b + 4) * 7 + (still ? 0 : Math.sin(T * 3 + b) * 1.2); R(x + 2 + b * 3, y + 16 - h, 2, h, b < 4 ? '#FF9A4D' : '#3A5488'); }
+          if (i === 1) { R(x + 5, y + 4, 8, 12, '#2B7C94'); const h = 7 + (still ? 0 : Math.sin(T * 2) * 1.5); R(x + 5, y + 16 - h, 8, h, '#5CCBE0'); R(x + 5, y + 16 - h, 4 + (Math.floor(T * 3) % 2) * 2, 1, WH); }
+          if (i === 2) { const b = !still && Math.floor(T * 2.5) % 2 ? 1 : 0; R(x + 3, y + 5 - b, 5, 4, WH); R(x + 10, y + 5 - b, 5, 4, WH); R(x + 3, y + 8 - b, 12, 3, WH); R(x + 5, y + 11 - b, 8, 2, WH); R(x + 7, y + 13 - b, 4, 2, WH); }
+          if (pick) spark(x + 17, y - 3);
+        }
+        const x = M - 31, hit = ph === 'work' && Math.floor(T * 7) % 2, top = bot(x, G, { hat: 'hard', look: 2, arms: done ? 'up' : 'right', eyes: done ? 'joy' : '' });
+        if (!done) { const hx = x + 17, hy = top - 3; if (hit) { R(hx, hy + 1, 9, 2, '#8A5A2B'); R(hx + 8, hy - 1, 4, 8, '#5F717F'); spark(hx + 13, hy + 8); } else { R(hx, hy - 7, 2, 9, '#8A5A2B'); R(hx - 3, hy - 10, 8, 4, '#5F717F'); } }
       }
     },
     gym: {

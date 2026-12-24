@@ -94,7 +94,32 @@ main.under { -webkit-mask-image: linear-gradient(transparent, #000 22px); mask-i
 .mail { min-height: 5.5em; }
 .daily { min-height: 5.2em; }
 
-/* game maker */
+/* widgets, drawn at the size they have on a phone */
+.home { min-height: 170px; margin: 0 0 8px; }
+.wid { height: 170px; border-radius: 24px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; gap: 8px 18px; animation: snap .42s steps(5) both; overflow: hidden; }
+.wid > * { animation: rise .32s cubic-bezier(.2, .8, .2, 1) .3s both; } .wid > :nth-child(2) { animation-delay: .46s; } .wid > :nth-child(3) { animation-delay: .62s; } .wid > :nth-child(4) { animation-delay: .76s; }
+@keyframes snap { from { transform: scale(.55); opacity: 0; } 70% { transform: scale(1.04); opacity: 1; } }
+.wid small { display: block; font-size: 14px; line-height: 1.25; font-weight: 600; opacity: .85; }
+.wid strong { display: block; font: 700 50px/1 var(--body); letter-spacing: -1px; }
+.wid > button { grid-column: 1 / -1; min-height: 44px; border: 0; border-radius: 22px; font-weight: 700; font-size: 16px; }
+.run { background: #14284F; color: #fff; } .run > button { background: #FF9A4D; color: #14284F; } .run.did > button { background: #6FCF97; }
+.wk { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; align-items: end; height: 84px; }
+.wk i { font-style: normal; position: relative; height: 100%; }
+.wk i::before { content: ''; position: absolute; left: 0; right: 0; bottom: 18px; height: var(--h); max-height: calc(100% - 18px); border-radius: 4px; background: #3A5488; transition: background-color .3s steps(3); }
+.wk .on::before { background: #FF9A4D; }
+.wk b { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: 13px; line-height: 14px; }
+.water { background: #0A5F78; color: #fff; } .water > button { background: #BDF0F7; color: #0A3F52; }
+.cups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; align-content: center; }
+.cups i { height: 36px; border-radius: 3px 3px 10px 10px; background: linear-gradient(#5CCBE0, #5CCBE0) bottom / 100% 0 no-repeat #2B7C94; transition: background-size .35s steps(6); }
+.cups .on { background-size: 100% 84%; }
+.fam { background: #FFE9E4; color: #4A1524; display: block; }
+.fam p { display: grid; grid-template-columns: 1fr auto 84px; gap: 10px; align-items: center; margin: 6px 0 0; font-size: 17px; }
+.fam p span { font-size: 15px; }
+.fam p button { min-height: 36px; border: 0; border-radius: 18px; background: #C2304F; color: #fff; font-weight: 700; font-size: 15px; }
+.fam .did button { background: #F3C6C6; color: #4A1524; }
+
+/* game and widget maker */
+.sub { font: 400 30px/1 var(--px); margin: 14px 0 8px; }
 .games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 2px 0 8px; }
 .games button { min-height: 66px; padding: 5px 4px; border: 0; border-radius: 4px; background: rgba(255, 255, 255, .14); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; font-size: 16px; line-height: 1.12; }
 .games small { display: block; font-weight: 500; font-size: 14px; margin-top: 3px; }
@@ -130,7 +155,7 @@ main.under { -webkit-mask-image: linear-gradient(transparent, #000 22px); mask-i
 .month button { border: 0; background: #fff; color: #1F1E1D; }
 .month i { opacity: .45; }
 .month button[aria-pressed=true], .times button[aria-pressed=true] { background: var(--gold); box-shadow: 0 0 0 3px #1F1E1D; }
-.on { margin: 0 0 7px; font-weight: 700; }
+.picked { margin: 0 0 7px; font-weight: 700; }
 .times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0 0 12px; }
 .times button { min-height: 48px; border: 0; border-radius: 4px; background: #fff; color: #1F1E1D; font-weight: 700; font-size: 16px; padding: 0; }
 .who { display: grid; gap: 8px; }
