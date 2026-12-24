@@ -8,7 +8,7 @@ const PX = (() => {
   let W = 98, H = 70, S = 4, T = 0, G = 60, M = 49;
   let cur = 'gift', ph = 'ask', t0 = 0, last = 0;
   let wipe = null, wipeT = 0;
-  const api = { tone: 0, hat: '', day: '', month: '' };
+  const api = { open: 0, tone: 0, hat: '', day: '', month: '' };
 
   const K = '#1F1E1D', CO = '#D97757', CD = '#B9583A', CR = '#F7F1E5', WH = '#FFFFFF';
   const R = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
@@ -94,8 +94,8 @@ const PX = (() => {
     bot(g.x, G, { hat: 'gran', arms: 'up', eyes: T - g.pop < .4 ? 'joy' : '' }); R(g.x - 13, top - 14, 26, 9, '#7E909E'); R(g.x - 15, top - 14, 30, 2, '#B9C6D0'); R(g.x - 11, top - 5, 22, 2, '#5F717F'); if (g.got) R(g.x - 9, top - 16, Math.min(18, 3 + g.got * 2), 2, '#8A4B2F');
     g.balls.forEach(b => { R(b.x - 2, b.y - 3, 5, 5, '#8A4B2F'); R(b.x - 3, b.y - 2, 7, 3, '#8A4B2F'); R(b.x - 1, b.y - 2, 2, 1, '#C47A52'); });
     if (T - g.pop < .5) text('+1', g.x - 3, top - 24 - (T - g.pop) * 10, '#F6C445'); if (T - g.woof < .6) text('YUM', Math.max(2, Math.min(W - 14, g.dx - 5)), G - 16, WH);
-    if (left <= 0 && !g.balls.length && !g.over) { g.over = T; g.say(g.got > g.lost ? `You win, ${g.got} to ${g.lost}. Tap her to go again.` : `The dog wins, ${g.lost} to ${g.got}. Tap her to go again.`); }
-    if (g.over) { const w = g.got > g.lost ? 'YOU WIN' : 'DOG WINS'; text(w, M - wide(w, 2) / 2, Math.max(8, G * .22), '#F6C445', 2); }
+    if (left <= 0 && !g.balls.length && !g.over) { g.over = T; g.say((g.got === g.lost ? `A tie, ${g.got} each.` : g.got > g.lost ? `You win, ${g.got} to ${g.lost}.` : `The dog wins, ${g.lost} to ${g.got}.`) + ' Tap her to go again.'); }
+    if (g.over) { const w = g.got === g.lost ? 'TIE' : g.got > g.lost ? 'YOU WIN' : 'DOG WINS'; text(w, M - wide(w, 2) / 2, Math.max(8, G * .22), '#F6C445', 2); }
   }
   const fresh = say => ({ x: null, tx: 0, dx: 0, balls: [], got: 0, lost: 0, n: 0, next: T + .4, t: T, pop: -9, woof: -9, over: 0, say });
   const steer = e => { if (!game) return; const r = cv.getBoundingClientRect(); game.tx = Math.max(12, Math.min(W - 12, (e.clientX - r.left) / S)); };
@@ -118,7 +118,7 @@ const PX = (() => {
         if (!open) { R(x - 19 + sh, G - 19, 38, 6, '#E58A6B'); R(x - 3 + sh, G - 19, 6, 6, CR); R(x - 10 + sh, G - 25, 8, 6, CR); R(x + 2 + sh, G - 25, 8, 6, CR); R(x - 8 + sh, G - 23, 4, 2, CO); R(x + 4 + sh, G - 23, 4, 2, CO); R(x - 2 + sh, G - 22, 4, 4, '#E8DDC6'); }
         else { const k = Math.min(a * 60, 90), ly = G - 19 - k + a * a * 26; if (ly < G - 2 && a < 3 && !api.still) { R(x + 8 + a * 22, ly, 38, 6, '#E58A6B'); R(x + 24 + a * 22, ly, 6, 6, CR); } }
         const box = () => { R(x - 17, G - 14, 34, 16, CO); R(x - 17, G, 34, 2, CD); R(x - 3, G - 14, 6, 16, CR); };
-        snow(38); if (open && a < 4) confetti(60, a * 1.1); if (api.still) { pop(); box(); }
+        snow(38); if (open && a < 4) confetti(60, a * 1.1); if (open) { pop(); box(); }
       }
     },
     fridge: {
@@ -264,6 +264,27 @@ const PX = (() => {
         if (ph === 'done') { const b = Math.min(1, pt() / .6), nx = x + 16 + b * 14, ny = top + 4 - Math.sin(b * 3.1) * 14 + b * 11; R(nx, ny, 9, 4, WH); R(nx + 2, ny, 1, 4, '#C9D6E6'); R(nx + 5, ny, 1, 4, '#C9D6E6'); } else { R(x + 7, top + 9, 8, 6, WH); R(x + 8, top + 10, 5, 1, '#9FB4CC'); }
       }
     },
+    show: {
+      flood: '#0E5F73', draw() {
+        sky(['#0B2A4A', '#0E3A5E', '#125073']); for (let i = 0; i < 5; i++) { const x = M + (i - 2) * 24, a = Math.sin(T * 1.3 + i) * 7; c.globalAlpha = .1; for (let y = 0; y < G; y += 2) R(x + a * y / 20 - y * .14 - 2, y, 4 + y * .28, 2, '#FFE28A'); c.globalAlpha = 1; }
+        floor('#0E5F73', '#F6C445'); for (let x = 2; x < W; x += 9) R(x, G + 3, 2, 1, '#2F8AA0');
+        const bw = 56, bh = 32, bx = M - 9, by = G - bh - 7; R(bx + 8, G - 7, 3, 7, '#8A5A2B'); R(bx + bw - 11, G - 7, 3, 7, '#8A5A2B'); R(bx, by, bw, bh, '#D9962A'); R(bx + 3, by + 3, bw - 6, bh - 6, '#0B1F3A');
+        for (let i = 0; i < 14; i++) { const on = (i + Math.floor(T * 5)) % 2; R(bx + 1 + i * 4, by + 1, 1, 1, on ? '#FFF6D8' : '#8A5A2B'); R(bx + 1 + i * 4, by + bh - 2, 1, 1, on ? '#8A5A2B' : '#FFF6D8'); }
+        for (let i = 0; i < 4; i++) { const x = bx + 5 + (i % 2) * 24, y = by + 5 + (i >> 1) * 12, up = i < api.open; R(x, y, 22, 10, up ? '#F6C445' : '#2F6BE0'); if (up) { R(x + 3, y + 4, 10, 2, K); R(x + 16, y + 3, 3, 4, K); } else text(i + 1, x + 9, y + 3, WH); }
+        const x = M - 28, joy = ph === 'done', top = bot(x, G, { arms: joy && pt() < 1.2 ? 'up' : 'right', eyes: joy ? 'joy' : '', look: 1, hat: 'party' });
+        R(x - 4, top + 11, 3, 4, '#D8344A'); R(x + 1, top + 11, 3, 4, '#D8344A'); R(x - 1, top + 12, 2, 2, '#8E2140'); R(x + 17, top - 5, 2, 5, K); R(x + 16, top - 9, 4, 4, '#D9DDE3');
+        if (joy && pt() < 1.6 && api.open) confetti(26, pt() * 1.2);
+      }
+    },
+    meet: {
+      flood: '#F28BA8', draw() {
+        R(0, 0, W, G, '#FBC4D2'); const o = still ? 0 : T * 4; for (let i = -2; i < W / 14 + 2; i++) for (let j = -1; j < G / 12 + 1; j++) if ((i + j) % 2 === 0) { const x = i * 14 + o % 28 - 14, y = j * 12 + 3; R(x, y, 2, 2, '#F9A9BE'); R(x + 3, y, 2, 2, '#F9A9BE'); R(x, y + 1, 5, 2, '#F9A9BE'); R(x + 1, y + 3, 3, 1, '#F9A9BE'); R(x + 2, y + 4, 1, 1, '#F9A9BE'); }
+        floor('#F28BA8', '#D96F8E');
+        const h = Math.min(42, G - 5), x = M + 4, y = G - h, n = still ? 3 : Math.floor(T * 1.4) % 5; R(x + 2, y + 2, 38, h - 2, '#D96F8E'); R(x, y, 38, h, WH); R(x, y, 38, 6, '#3E6FE0'); R(x + 3, y + 2, 16, 2, WH);
+        const rowsN = h < 36 ? 2 : 3; for (let i = 0; i < rowsN; i++) { const ry = y + 9 + i * Math.floor((h - 10) / rowsN), on = i < n; R(x + 4, ry, 7, 7, on ? '#4FA36B' : '#C9D6E6'); if (!on) R(x + 5, ry + 1, 5, 5, WH); else { R(x + 5, ry + 3, 2, 2, WH); R(x + 6, ry + 4, 2, 2, WH); R(x + 8, ry + 2, 2, 2, WH); } R(x + 14, ry + 2, [18, 14, 20][i], 2, '#8FA0AD'); }
+        const top = bot(M - 22, G, { arms: 'right', look: 2, eyes: n > 2 ? 'joy' : '' }), w = still ? 0 : Math.floor(T * 5) % 2; R(M - 5, top - 6 + w, 2, 9, '#F6C445'); R(M - 5, top - 8 + w, 2, 2, '#D8344A'); R(M - 5, top + 3 + w, 2, 1, K);
+      }
+    },
     stage: {
       flood: '#8E2140', draw() {
         R(0, 0, W, G, '#4A1026'); for (let x = 0; x < W; x += 8) { const e = Math.abs(x - M) > 30; R(x, 0, 5, e ? G : 9 + (x % 16 ? 0 : 3), '#C2304F'); R(x + 5, 0, 3, e ? G : 7, '#9E2440'); }
@@ -299,7 +320,7 @@ const PX = (() => {
   };
 
   function fit() {
-    const r = cv.parentElement.getBoundingClientRect(); S = r.width > 700 ? 6 : r.height < 160 ? 3 : 4;
+    const r = cv.parentElement.getBoundingClientRect(); S = r.width > 700 ? 6 : r.height < 112 ? 2 : r.height < 160 ? 3 : 4;
     const w = Math.max(60, Math.ceil(r.width / S)), h = Math.max(20, Math.ceil(r.height / S));
     if (w !== W || h !== H || cv.width !== w) { W = cv.width = w; H = cv.height = h; cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px'; }
     G = H - 7; M = Math.floor(W / 2);
@@ -308,9 +329,9 @@ const PX = (() => {
     fit(); c.globalAlpha = 1; (SC[cur] || SC.gift).draw();
     if (wipe) { const p = (T - wipeT) / .5; if (p >= 1) wipe = null; else for (let y = 0, i = 0; y < H; y += 6) for (let x = 0; x < W; x += 6, i++) if (rnd(i + 5) * .75 + (y / H) * .25 > p) c.drawImage(wipe, x, y + wipe.height - H, 6, 6, x, y, 6, 6); }
   }
-  function loop(ms) { const n = ms / 1000; T += Math.min(.05, n - last || 0); last = n; paint(); requestAnimationFrame(loop); }
+  function loop(ms) { const n = ms / 1000; T += Math.min(.05, n - last || 0); last = n; paint(); if (!still || game) requestAnimationFrame(loop); }
   api.show = name => { if (!still && cv.width && name !== cur) { wipe = document.createElement('canvas'); wipe.width = cv.width; wipe.height = cv.height; wipe.getContext('2d').drawImage(cv, 0, 0); wipeT = T; } game = null; cur = name; ph = 'ask'; t0 = T; document.documentElement.style.setProperty('--flood', SC[name].flood); if (still) { T = 1; t0 = 0; paint(); } };
-  api.play = say => { if (!still) game = fresh(say); };
+  api.play = say => { game = fresh(say); if (still) requestAnimationFrame(loop); };
   api.phase = p => { ph = p; t0 = still ? T - 5 : T; if (still) paint(); };
   api.repaint = () => still && paint();
   api.draw = (name, phase, time, w, h, canvasT0 = 0) => { cur = name; ph = phase; T = time; t0 = canvasT0; paint(); };
