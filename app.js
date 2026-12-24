@@ -208,9 +208,9 @@
     if (loading) return;
     if (!window.BOOKING_URL) { open = offered(); live = false; if (S[at].type === 'book') drawBooking(); return; }
     loading = true;
-    try { const r = await call({}); if (!r.ok || !Array.isArray(r.slots)) throw 0; open = r.slots; live = true; } catch { open = offered(); live = false; }
+    try { const r = await call({}); if (!r.ok || !Array.isArray(r.slots)) throw 0; open = r.slots; live = true; } catch { if (!live || !open) { open = offered(); live = false; } }
     loading = false;
-    if (S[at].type === 'book') drawBooking();
+    if (S[at].type === 'book' && !time) drawBooking();
   }
   function drawBooking(err = '') {
     if (S[at].type !== 'book') return;
@@ -241,7 +241,7 @@
     sending = true; button('Booking...', false, true);
     try {
       const r = await call({ method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ slot: `${day}T${time}`, name, email, was: moving }) });
-      if (r.ok) { moving = ''; store.booked = b; save(); open = null; show(BOOK + 1); }
+      if (r.ok) { moving = ''; store.booked = b; save(); open = open.filter(s => s !== `${day}T${time}`); day = time = ''; show(BOOK + 1); }
       else if (r.error === 'taken') { open = r.slots || open.filter(s => s !== `${day}T${time}`); time = ''; drawBooking('Someone just took that one. Pick another time.'); }
       else { drawBooking(); fail(r.message || 'That didn\'t go through. Try again, or text me the time.'); }
     } catch { drawBooking(); fail('I couldn\'t tell if that went through. Check your email for an invitation before you try again.'); }
@@ -271,7 +271,7 @@
     else if (d.day) { day = day === d.day ? '' : d.day; if (!open.includes(`${day}T${time}`)) time = ''; keep(); drawBooking(); refocus(`[data-day="${d.day}"]`); if (day) later(() => main.scrollTo({ top: main.scrollHeight, behavior: 'smooth' }), 60); }
     else if (d.time) { time = time === d.time ? '' : d.time; keep(); drawBooking(); refocus(`[data-time="${d.time}"]`); later(() => main.scrollTo({ top: main.scrollHeight, behavior: 'smooth' }), 60); }
     else if ('text' in d) textIt();
-    else if ('change' in d) { const o = store.booked; moving = o && o.live ? `${o.day}T${o.time}` : ''; open = null; show(BOOK); }
+    else if ('change' in d) { const o = store.booked; moving = o && o.live ? `${o.day}T${o.time}` : ''; show(BOOK); loadOpen(); }
   });
   const keep = () => { if ($('#name')) store.name = $('#name').value; if ($('#email')) store.email = $('#email').value; save(); };
   const refocus = q => { const x = main.querySelector(q); if (x) x.focus({ preventScroll: true }); };
