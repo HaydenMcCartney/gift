@@ -115,7 +115,7 @@
       if (b) {
         const when = `${long(b.day)} at ${clock(b.time)}`;
         main.innerHTML = (b.live
-          ? `<h1>See you then.</h1><p class="lead"><b>${when}</b>, Toronto time. An invitation is on its way to ${esc(b.email)}. I'll FaceTime you, or use the video link in the invitation.</p>`
+          ? `<h1>See you then.</h1><p class="lead"><b>${when}</b>, Toronto time. I'll FaceTime you then. An email with the time and a video link is on its way to ${esc(b.email)}.</p>`
           : `<h1>Text me to confirm.</h1><p class="lead">You picked <b>${when}</b>. Send me the text and I'll FaceTime you then.</p>`) +
           '<div class="links">' + (b.live ? '' : '<button type="button" data-text>Text it to Hayden</button>') + `<a href="${gcal(b)}" target="_blank" rel="noopener">Add to Google Calendar</a><button type="button" data-change>Pick another time</button></div>`;
       } else main.innerHTML = '<h1>Go play with it.</h1><p class="lead">Merry Christmas! If you want a hand later, scan the card again and book a call any time in January.</p><div class="links"><a href="https://claude.ai/new" target="_blank" rel="noopener">Open Claude</a><button type="button" data-change>Book a call after all</button></div>';
@@ -211,7 +211,7 @@
       if (r.ok) { moving = ''; store.booked = b; save(); open = open.filter(s => s !== `${day}T${time}`); day = time = ''; show(BOOK + 1); }
       else if (r.error === 'taken') { open = r.slots || open.filter(s => s !== `${day}T${time}`); time = ''; drawBooking('Someone just took that one. Pick another time.'); }
       else { drawBooking(); fail(r.message || 'That didn\'t go through. Try again, or text me the time.'); }
-    } catch { drawBooking(); fail('I couldn\'t tell if that went through. Check your email for an invitation before you try again.'); }
+    } catch { drawBooking(); fail('I couldn\'t tell if that went through. Check your email for the booking before you try again.'); }
     sending = false;
   }
   const stamp = (b, add) => { const [y, m, d] = b.day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, +b.time.slice(0, 2) + 5 + add)).toISOString().replace(/[-:]|\.\d+/g, ''); };
