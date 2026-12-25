@@ -12,71 +12,43 @@
   const rows = (...a) => '<ul class="rows">' + a.map(r => Array.isArray(r) ? `<li style="--d:${r[0]}">${r[1]}</li>` : `<li>${r}</li>`).join('') + '</ul>';
   const table = (cls, a) => `<table class="tab ${cls}">` + a.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</table>';
   const tabs = (list, cls) => '<div class="tone" role="group" aria-label="Pick one">' + list.map((t, i) => `<button type="button" data-tab="${i}" aria-pressed="${!i}">${t[0]}</button>`).join('') + `</div><div class="${cls}" id="swap">${list[0][1]}</div>`;
-  const TONE = [
-    ['Gentle', 'Hi Mike, hope you had a good holiday. When do you think you\'ll be back to finish the bathroom? A rough date is fine.'],
-    ['Firm', 'Hi Mike, the bathroom was due December 4 and I haven\'t heard from you. Please send me a finish date by Friday.'],
-    ['Fed up', 'Mike, we have been brushing our teeth in the kitchen for three weeks. Send me a finish date by 5 tomorrow, or I\'m hiring someone else.']
+  const STORY = [
+    ['Funny', '<b>The turkey who wouldn\'t</b>At ten to six the turkey sat up, looked Grandpa in the eye, and asked who made the gravy.'],
+    ['Spooky', '<b>The extra stocking</b>Grandpa counted twelve stockings and went to bed. At midnight, he heard someone hang up one more.'],
+    ['Bedtime', '<b>The last light on the street</b>Grandpa always left one light on. Tonight, a very small reindeer knocked to say thank you.']
   ];
-  const DAILY = [
-    ['News', rows('Snow from noon, up to 10 cm', 'Gas goes up 4 cents tomorrow', 'The new library opens Saturday')],
-    ['Sports', rows('Leafs won 4 to 3 in overtime', 'Raptors play at 7:30 tonight', 'Your fantasy goalie is hurt')],
-    ['My day', rows('Dentist at 3:30, leave by 3:00', 'Your sister needs an answer', 'Garbage goes out tonight')]
-  ];
-
-  const bars = [5, 0, 8, 6, 0, 8, 16];
-  const WIDGETS = [
-    ['Running', '<div class="wid run"><div><small>Half marathon</small><strong>46</strong><small>days to go</small></div><div class="wk">' + bars.map((k, i) => `<i style="--h:${k * 6 || 3}%" class="${i < 5 ? 'on' : ''}"><b>${'MTWTFSS'[i]}</b></i>`).join('') + '</div><button type="button" data-wid="run">Today: 8 km. Tap when done</button></div>'],
-    ['Health', '<div class="wid water"><div><small>Water today</small><strong id="cups">5</strong><small>of 8 glasses</small></div><div class="cups">' + Array.from({ length: 8 }, (_, i) => `<i class="${i < 5 ? 'on' : ''}"></i>`).join('') + '</div><button type="button" data-wid="water">Add a glass</button></div>'],
-    ['Family', '<div class="wid fam"><small>Who to call</small>' + [['Nana', '9 days ago'], ['Aunt Jo', '4 days ago'], ['Sam', 'Yesterday']].map(r => `<p><b>${r[0]}</b><span>${r[1]}</span><button type="button" data-wid="fam" aria-label="Called ${r[0]}">Called</button></p>`).join('') + '</div>']
+  const LESSON = [
+    ['Simple', '<p>The Earth is tilted. In December our half leans away from the sun, so the sun stays low and sets early.</p>'],
+    ['Go deeper', '<p>The tilt is about 23 degrees. Toronto gets 9 hours of daylight right now, and more than 15 in June.</p>'],
+    ['Quiz me', '<p id="qa">When does Toronto get its earliest sunset?</p><div class="tone">' + [['Dec 9', 'Yes! The shortest day is December 21, but the sun sets earliest around the 9th.'], ['Dec 21', 'Close. That\'s the shortest day. The earliest sunset is around December 9.'], ['Jan 5', 'Not quite. By then the evenings are already getting longer.']].map(q => `<button type="button" data-quiz="${q[1]}" aria-pressed="false">${q[0]}</button>`).join('') + '</div>']
   ];
 
   const S = [
     { type: 'cover', scene: 'gift' },
-    { scene: 'inbox', h: 'What did I miss in my email?', badge: 'Gmail connected', ask: 'I haven\'t looked since Monday. What actually needs me?', busy: 'Reading 214 emails',
-      out: '<h2>Three things.</h2>' + rows(['#F0606F', 'The dentist wants to move you to Thursday'], ['#F6C445', 'Hydro bill, $86, due Friday'], ['#6FCF97', 'Your sister: are you in for the cottage?']) + '<p class="note">The other 211 can wait. Want me to draft the replies?</p>' },
-    { scene: 'train', h: 'Plan a trip around your real calendar', badge: 'Calendar connected', ask: 'Find us a free weekend before spring. Under 3 hours from Toronto, not many stairs.', busy: 'Looking for a gap',
-      out: '<h2>February 26 to 28 is clear.</h2>' + table('days', [['Fri', 'Drive to Prince Edward County, ground floor room'], ['Sat', 'Two wineries, a long lunch, a nap'], ['Sun', 'Breakfast in Picton, home by 4']]) + '<p class="note">Say yes and it goes in your calendar.</p>' },
-    { scene: 'morning', h: 'Give it a job to do every day', badge: 'Runs by itself', ask: 'Every morning at 7, send me the news, the scores and my day.', busy: 'Setting it up',
-      tabs: DAILY, out: tabs(DAILY, 'daily') + '<p class="note">You ask once. It shows up every day, on any topic you like.</p>' },
-    { scene: 'widgets', h: 'Make your own widgets', ask: 'Make me a running widget for my home screen.', busy: 'Putting it together',
-      tabs: WIDGETS, out: tabs(WIDGETS, 'home') + '<p class="note">Works on iPhone and Android. Try the buttons.</p>' },
-    { scene: 'apps', h: 'One message, three things done', chip: ['voice', 'Said out loud'], ask: 'Remind me to call Nana Sunday at 2, add the cottage July 9 to 11, and text Sam I\'m late.', busy: 'Opening your apps',
-      out: rows(['#F6C445', 'Reminder set: call Nana, Sunday at 2'], ['#F0606F', 'In your calendar: cottage, July 9 to 11'], ['#6FCF97', 'The text to Sam is written. You press send.']) + '<p class="note">It knows maps too. Ask where to stop for coffee on the way.</p>' },
-    { scene: 'bill', h: 'Find out where your money goes', chip: ['photo', 'Credit card statement'], ask: 'What am I spending money on, and what can I cancel?', busy: 'Reading every line',
-      out: '<h2>You could cancel $46 a month.</h2>' + table('', [['A second music app', '$12'], ['A free trial that ended in May', '$19'], ['Insurance on your old phone', '$15']]) + '<p class="note">That\'s $552 a year. The big ones are groceries, $640, and takeout, $410. Want a plan for those?</p>' },
-    { scene: 'washer', h: 'The dishwasher died. Where\'s the warranty?', badge: 'Gmail connected', chip: ['photo', 'Photo of the blinking light'], ask: 'It says E24 and it\'s full of water. Did we get a warranty?', busy: 'Digging through receipts',
-      out: '<h2>Covered until October 2027.</h2>' + rows('Found the receipt in your email', 'E24 usually means it can\'t drain. Clean the filter first.', 'Still stuck? The email to the store is written. You press send.') },
-    { scene: 'letter', h: 'Write the email you\'ve been avoiding', ask: 'The contractor is three weeks late and won\'t call back. Write to him.', busy: 'Choosing words',
-      tabs: TONE, out: tabs(TONE, 'page mail') },
-    { scene: 'sleuth', h: 'Is this text a scam?', chip: ['photo', 'Screenshot of the text'], ask: 'It says I owe $2.99 or my parcel goes back. I am waiting for a parcel. Is it real?', busy: 'Checking the link',
-      out: '<h2>Very likely a scam. Don\'t tap it.</h2>' + rows('The link isn\'t the post office\'s website', 'The tiny fee is how they get your card number') + '<p class="note">To be sure, go to the post office\'s own site and type in your tracking number.</p>' },
-    { scene: 'gym', h: 'A workout that\'s easy on a bad knee', ask: '25 minutes, two 15 lb dumbbells. No lunges, no jumping.', busy: 'Working around the knee',
-      out: table('', [['Warm up', '4 min'], ['Glute bridges', '3 x 12'], ['Floor press', '3 x 10'], ['One arm rows', '3 x 10 a side'], ['Seated shoulder press', '3 x 10']]) + '<p class="note">Too easy? Tell it, and next week gets harder.</p>' },
-    { scene: 'book', h: 'Get the family stories written down', chip: ['voice', 'Said out loud'], ask: 'I\'m going to tell you how we met. Ask me questions, then write it up.', busy: 'Listening',
-      out: '<div class="page"><b>Chapter 1: The wrong bus</b>I was only on it because I\'d missed mine. He was in my seat, and he would not move.</div>' + '<p>Next question: what did you say to him?</p><p class="note">All your own words, ready to print.</p>' },
-    { scene: 'fridge', h: 'Dinner from whatever\'s in the fridge', chip: ['photo', 'Photo of your fridge'], ask: '30 minutes, two of us, one hates mushrooms. What can I make?', busy: 'Peeking in the fridge',
-      out: '<h2>One pan lemon chicken</h2>' + rows('Uses the chicken, both peppers and half a lemon', '25 minutes, no mushrooms') + '<p class="note">Also, that milk expired on Sunday.</p>' },
-    { scene: 'arcade', h: 'It can even make you a game', ask: 'Grandma catches falling meatballs in a pot. The dog tries to steal them.', busy: 'Building the game', game: true,
-      out: '<h2 id="score">Drag her left and right.</h2><p class="note">This one really works. Describe a game or a little app, try it, then ask for changes.</p>' },
-    { scene: 'show', h: 'Host a family game show', ask: 'Make a Family Feud style game about Christmas. Two teams, big buttons.', busy: 'Surveying 100 elves', feud: true,
+    { scene: 'show', h: 'Make your own games', ask: 'Make us a Family Feud style game about Christmas.', busy: 'Surveying 100 elves', feud: true,
       out: '<h2 id="q">Name something people run out of at Christmas.</h2><div class="feud">' + [['Tape', 38], ['Batteries', 27], ['Patience', 19], ['Milk', 9]].map((a, i) => `<button type="button" data-tile="${a[1]}" aria-label="Answer ${i + 1}, hidden"><i>${i + 1}</i><span>${a[0]}<b>${a[1]}</b></span></button>`).join('') + '</div><p class="note">Guess out loud, then tap to check.</p>' },
+    { scene: 'inbox', h: 'Catch up on your email', badge: 'Gmail connected', ask: 'I haven\'t looked since Monday. What actually needs me?', busy: 'Reading 214 emails',
+      out: '<h2>Three things.</h2>' + rows(['#F0606F', 'The dentist wants to move you to Thursday'], ['#F6C445', 'Hydro bill, $86, due Friday'], ['#6FCF97', 'Your sister: are you in for the cottage?']) + '<p class="note">The other 211 can wait. Want me to draft the replies?</p>' },
+    { scene: 'book', h: 'Hear a brand new story', chip: ['voice', 'Said out loud'], ask: 'Tell us a Christmas Eve story. Grandpa is the hero.', busy: 'Once upon a time',
+      tabs: STORY, out: tabs(STORY, 'page tale') + '<p class="note">Put anyone you like in it, then ask what happens next.</p>' },
+    { scene: 'teach', h: 'Learn anything you like', ask: 'Why does it get dark so early in December?', busy: 'Finding the chalk',
+      tabs: LESSON, out: tabs(LESSON, 'lesson') + '<p class="note">Try Spanish, guitar or your new phone. It never gets tired of questions.</p>' },
     { type: 'start', scene: 'phone' },
     { type: 'meet', scene: 'meet' },
     { type: 'games', scene: 'show' },
     { type: 'topic', scene: 'show' },
-    { type: 'widget', scene: 'widgets' },
     { type: 'book', scene: 'calendar' },
     { type: 'booked', scene: 'fireworks' }
   ];
   const BOOK = S.findIndex(s => s.type === 'book'), START = S.findIndex(s => s.type === 'start');
 
-  const { LIST, TOPICS, prompt, WIDGET, widget } = window.GAMES;
+  const { LIST, TOPICS, prompt } = window.GAMES;
   const MEET = 'Hi Claude, I\'m new here. Get to know me with 12 multiple choice questions, a few at a time, so I can tap instead of type. Let me pick more than one, add my own, or skip. Ask how I spend my days, who\'s in my life, what I\'m into, food, health, travel, and what I wish took less time. Then show me a short profile, fix what\'s wrong, and save it to your memory. Finish with five things you can help me with.';
 
   /* ---------- state ---------- */
   let store = {}; try { store = JSON.parse(localStorage.getItem('gift') || '{}'); } catch { /* private mode */ }
   const save = () => { try { localStorage.setItem('gift', JSON.stringify(store)); } catch { /* private mode */ } };
-  let at = 0, phase = 'ask', timers = [], typing = 0, gm = LIST[store.game] ? store.game : 0, topic = TOPICS[store.topic] ? store.topic : 0, wd = WIDGET[store.wd] ? store.wd : 0, score = 0, day = '', time = '', open = null, live = false, sending = false, moving = '';
+  let at = 0, phase = 'ask', timers = [], typing = 0, gm = LIST[store.game] ? store.game : 0, topic = TOPICS[store.topic] ? store.topic : 0, score = 0, day = '', time = '', open = null, live = false, sending = false, moving = '';
   const later = (f, ms) => timers.push(setTimeout(f, quick ? 0 : ms));
   const calm = () => { timers.forEach(clearTimeout); timers = []; clearInterval(typing); };
 
@@ -86,12 +58,12 @@
 
   function show(n, pop) {
     const from = at; calm(); at = Math.max(0, Math.min(S.length - 1, n)); phase = 'ask';
-    if (!pop) history[at > from ? 'pushState' : 'replaceState']({ at, pushed: at > from }, '');
+    if (!pop) history[at > from ? 'pushState' : 'replaceState']({ at, pushed: at > from, n: S.length }, '');
     const s = S[at]; PX.show(s.scene); stage.classList.remove('play');
     const root = document.documentElement.style, d = dark(getComputedStyle(document.documentElement).getPropertyValue('--flood'));
     root.setProperty('--ink', d ? '#FFFFFF' : '#1F1E1D'); root.setProperty('--paper', d ? '#1F1E1D' : '#FFFFFF');
     document.querySelectorAll('#bars i').forEach((b, i) => b.classList.toggle('on', i <= at));
-    back.hidden = at === 0; skip.hidden = at < 1 || at >= BOOK; skip.firstChild.textContent = at < START ? 'Skip to setup' : 'Book a call'; score = 0; PX.open = 0; PX.hat = s.type === 'games' || s.type === 'topic' ? LIST[gm].hat : '';
+    back.hidden = at === 0; skip.hidden = at < 1 || at >= BOOK; skip.firstChild.textContent = at < START ? 'Skip' : 'Book a call'; score = 0; PX.open = 0; PX.hat = s.type === 'games' || s.type === 'topic' ? LIST[gm].hat : '';
     main.className = ''; void main.offsetWidth; main.className = 'enter' + (s.type === 'cover' || s.type === 'booked' ? ' big' : '');
     (VIEW[s.type] || VIEW.demo)(s); main.scrollTop = 0; main.focus({ preventScroll: true }); if (at >= START && at < BOOK && !open) loadOpen();
   }
@@ -107,11 +79,6 @@
     topic() {
       main.innerHTML = '<h1>What\'s it about?</h1><div class="games topics">' + TOPICS.map((t, n) => `<button type="button" data-topic="${n}" aria-pressed="${n === topic}">${t[0]}</button>`).join('') + '</div><div class="try">' + clip(prompt(gm, topic), true) + '</div>' + PASTE + '<p class="hint">It takes a few minutes to build. Then ask for changes until you love it.</p>';
       button('Next');
-    },
-    widget() {
-      main.innerHTML = '<h1>Make a widget for your phone</h1><div class="games topics">' + WIDGET.map((w, n) => `<button type="button" data-make="${n}" aria-pressed="${n === wd}">${w[0]}</button>`).join('') + '</div><div class="try">' + clip(widget(wd), true) + '</div><p class="hint">Paste it into the Claude app on your phone. It shows you how to put the widget on your home screen.</p>' +
-        '<h2 class="sub">Tips</h2>' + rows('Say exactly what you want to see and how it should look.', 'Send a photo of colours you like.', 'Not right? Send a screenshot in the same chat and say what to change.', 'If it says it can\'t, update your phone and the Claude app first.');
-      PX.phase('done'); button('Next');
     },
     meet() {
       main.innerHTML = '<h1>Let it get to know you</h1><p class="lead">Paste this in. It asks questions, you tap the answers, and it remembers them.</p><div class="try">' + clip(MEET, true) + '</div>' + PASTE;
@@ -130,9 +97,9 @@
       button(at === 1 ? 'Send it' : 'Show the answer');
       const on = main.querySelector('.on'), off = main.querySelector('.off'); let i = 0;
       const put = k => { on.textContent = chars.slice(0, k).join(''); off.textContent = chars.slice(k).join(''); };
-      const typed = () => { clearInterval(typing); put(chars.length); if (at === 1) go.classList.add('nudge'); else later(work, 420); };
+      const typed = () => { clearInterval(typing); put(chars.length); if (at === 1) go.classList.add('nudge'); else later(work, 250); };
       if (quick) { put(chars.length); if (at !== 1) work(); return; }
-      later(() => { typing = setInterval(() => { i += 1; put(i); if (i >= chars.length) typed(); }, 21); }, 420);
+      later(() => { typing = setInterval(() => { i += 1; put(i); if (i >= chars.length) typed(); }, 15); }, 300);
       VIEW.full = () => put(chars.length);
     },
     start() {
@@ -159,7 +126,7 @@
   /* ---------- moving through a demo ---------- */
   function work() {
     if (phase !== 'ask') return; calm(); phase = 'work'; if (VIEW.full) VIEW.full(); const c = main.querySelector('.cur'); if (c) c.remove();
-    $('#term').classList.add('work'); PX.phase('work'); go.classList.remove('nudge'); button('Show the answer'); later(finish, 1700);
+    $('#term').classList.add('work'); PX.phase('work'); go.classList.remove('nudge'); button('Show the answer'); later(finish, 1100);
   }
   function finish() {
     calm(); phase = 'done'; const s = S[at], t = $('#term'); if (VIEW.full) VIEW.full(); const c = main.querySelector('.cur'); if (c) c.remove();
@@ -181,7 +148,7 @@
   function unwrap() {
     phase = 'done'; PX.phase('done');
     main.className = 'big'; void main.offsetWidth; main.className = 'big enter';
-    main.innerHTML = '<h1>A free year of Claude Pro!</h1><p class="lead">Claude is an AI you talk to like a person. I use it every day, so I\'m paying for your first year. Here\'s some of what it can do.</p><p class="sig">Hayden</p>'; button('Show me');
+    main.innerHTML = '<h1>A free year of Claude Pro!</h1><p class="lead">Claude is an AI you talk to like a person. I use it every day, so I\'m paying for your first year. Here are four things it can do.</p><p class="sig">Hayden</p>'; button('Show me');
   }
 
   /* ---------- booking: Toronto time, January 2027 ---------- */
@@ -260,11 +227,8 @@
   main.addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.tab) { PX.tone = +d.tab; PX.phase('done'); main.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#swap').innerHTML = S[at].tabs[+d.tab][1]; }
-    else if (d.wid === 'run') { const w = b.parentElement, on = w.classList.toggle('did'); w.querySelectorAll('.wk i')[5].classList.toggle('on', on); b.textContent = on ? 'Done. Rest day tomorrow' : 'Today: 8 km. Tap when done'; }
-    else if (d.wid === 'water') { const c = [...main.querySelectorAll('.cups i')], n = c.filter(x => x.classList.contains('on')).length; if (n < 8) c[n].classList.add('on'); else c.forEach(x => x.classList.remove('on')); const k = n < 8 ? n + 1 : 0; $('#cups').textContent = k; b.textContent = k === 8 ? 'All 8. Start over' : 'Add a glass'; }
-    else if (d.wid === 'fam') { b.previousElementSibling.textContent = 'Today'; b.textContent = 'Done'; b.parentElement.classList.add('did'); }
+    else if (d.quiz) { $('#qa').textContent = d.quiz; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
     else if (d.game) { gm = store.game = +d.game; save(); PX.hat = LIST[gm].hat; PX.phase('done'); main.querySelectorAll('[data-game]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
-    else if (d.make) { wd = store.wd = +d.make; save(); PX.tone = wd % 3; PX.phase('done'); main.querySelectorAll('[data-make]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelector('.try span').textContent = widget(wd); }
     else if (d.topic) { topic = store.topic = +d.topic; save(); PX.phase('done'); main.querySelectorAll('[data-topic]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelector('.try span').textContent = prompt(gm, topic); }
     else if (d.tile) { if (b.classList.contains('up')) return; b.classList.add('up'); b.setAttribute('aria-label', b.querySelector('span').firstChild.textContent + ', ' + d.tile); score += +d.tile; PX.open += 1; PX.phase('done'); const all = PX.open === 4; $('#q').textContent = all ? `All four! That's ${score} points.` : `${score} points. Keep guessing.`; }
     else if ('copy' in d) { const t = b.previousElementSibling.textContent, was = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected'; const h = main.querySelector('.hint'); if (h) h.textContent = 'Press and hold the highlighted words, then tap Copy.'; } setTimeout(() => { b.textContent = was === 'Copied' || was === 'Selected' ? 'Copy' : was; }, 1800); }
@@ -286,5 +250,5 @@
 
   window.GIFT = { show, next, S, get at() { return at; }, get phase() { return phase; } };
   addEventListener('popstate', e => show(e.state ? e.state.at : 0, true));
-  show(history.state && history.state.at ? history.state.at : location.hash === '#book' ? BOOK : 0, true);
+  show(history.state && history.state.at && history.state.n === S.length ? history.state.at : location.hash === '#book' ? BOOK : 0, true);
 }

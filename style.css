@@ -92,6 +92,8 @@ main.under { -webkit-mask-image: linear-gradient(transparent, #000 22px); mask-i
 .tone button { min-height: 46px; border: 0; border-radius: 4px; background: #34312D; color: var(--cream); font-weight: 600; font-size: 16px; }
 .tone button[aria-pressed=true] { background: var(--coral); color: #1F1E1D; }
 .mail { min-height: 5.5em; }
+.tale { min-height: 7em; }
+.lesson { min-height: 5.4em; } .lesson p { margin: 0 0 9px; }
 .daily { min-height: 5.2em; }
 
 /* widgets, drawn at the size they have on a phone */

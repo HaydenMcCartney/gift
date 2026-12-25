@@ -303,12 +303,26 @@ const PX = (() => {
       flood: '#0E5F73', draw() {
         sky(['#0B2A4A', '#0E3A5E', '#125073']); for (let i = 0; i < 5; i++) { const x = M + (i - 2) * 24, a = Math.sin(T * 1.3 + i) * 7; c.globalAlpha = .1; for (let y = 0; y < G; y += 2) R(x + a * y / 20 - y * .14 - 2, y, 4 + y * .28, 2, '#FFE28A'); c.globalAlpha = 1; }
         floor('#0E5F73', '#F6C445'); for (let x = 2; x < W; x += 9) R(x, G + 3, 2, 1, '#2F8AA0');
-        const bw = 56, bh = 32, bx = M - 9, by = G - bh - 7; R(bx + 8, G - 7, 3, 7, '#8A5A2B'); R(bx + bw - 11, G - 7, 3, 7, '#8A5A2B'); R(bx, by, bw, bh, '#D9962A'); R(bx + 3, by + 3, bw - 6, bh - 6, '#0B1F3A');
+        const lg = G < 46 ? 2 : 7, bw = 56, bh = 32, bx = M - 12, by = G - bh - lg; R(bx + 8, G - lg, 3, lg, '#8A5A2B'); R(bx + bw - 11, G - lg, 3, lg, '#8A5A2B'); R(bx, by, bw, bh, '#D9962A'); R(bx + 3, by + 3, bw - 6, bh - 6, '#0B1F3A');
         for (let i = 0; i < 14; i++) { const on = (i + Math.floor(T * 5)) % 2; R(bx + 1 + i * 4, by + 1, 1, 1, on ? '#FFF6D8' : '#8A5A2B'); R(bx + 1 + i * 4, by + bh - 2, 1, 1, on ? '#8A5A2B' : '#FFF6D8'); }
         for (let i = 0; i < 4; i++) { const x = bx + 5 + (i % 2) * 24, y = by + 5 + (i >> 1) * 12, up = i < api.open; R(x, y, 22, 10, up ? '#F6C445' : '#2F6BE0'); if (up) { R(x + 3, y + 4, 10, 2, K); R(x + 16, y + 3, 3, 4, K); } else text(i + 1, x + 9, y + 3, WH); }
-        const x = M - 28, joy = ph === 'done', top = bot(x, G, { arms: joy && pt() < 1.2 ? 'up' : 'right', eyes: joy ? 'joy' : '', look: 1, hat: api.hat || 'party' });
+        const x = M - 31, joy = ph === 'done', top = bot(x, G, { arms: joy && pt() < 1.2 ? 'up' : 'right', eyes: joy ? 'joy' : '', look: 1, hat: api.hat || 'party' });
         R(x - 4, top + 11, 3, 4, '#D8344A'); R(x + 1, top + 11, 3, 4, '#D8344A'); R(x - 1, top + 12, 2, 2, '#8E2140'); R(x + 17, top - 5, 2, 5, K); R(x + 16, top - 9, 4, 4, '#D9DDE3');
         if (joy && pt() < 1.6 && api.open) confetti(26, pt() * 1.2);
+      }
+    },
+    teach: {
+      flood: '#4B3B8F', draw() {
+        R(0, 0, W, G, '#B9A9EC'); for (let x = 0; x < W; x += 12) R(x, 0, 6, G, '#C3B5F0'); floor('#4B3B8F', '#3A2D73');
+        const lg = G < 46 ? 2 : 7, bw = 56, bh = 32, bx = M - 12, by = G - bh - lg, x0 = bx + 3, y0 = by + (G < 46 ? 7 : 5), CH = '#E8F1EA'; R(bx + 8, G - lg, 3, lg, '#8A5A2B'); R(bx + bw - 11, G - lg, 3, lg, '#8A5A2B'); R(bx, by, bw, bh, '#A8713A'); R(x0, by + 3, bw - 6, bh - 6, '#23423A'); R(bx + 6, by + bh - 1, 8, 2, WH); R(bx + 17, by + bh - 1, 4, 2, '#F6C445');
+        const v = api.tone, a = ph === 'ask' ? 0 : ph === 'work' ? ease(pt() / 1) : 1;
+        if (ph === 'ask' || v === 2) text('?', x0 + 20, y0 + 6 - (still || ph === 'ask' ? 0 : Math.floor(T * 3) % 2), v === 2 && ph !== 'ask' ? '#F6C445' : CH, 3);
+        else if (v === 1) { [['JUN', 15, '#F6C445'], ['DEC', 9, '#7FA8F5']].forEach((r, i) => { const y = y0 + 5 + i * 11; text(r[0], x0 + 2, y, CH); R(x0 + 16, y - 1, r[1] * 1.5 * ease(pt() / .7), 7, r[2]); text(r[1], x0 + 41, y, CH); }); }
+        else {
+          const sx = x0 + 4, sy = y0 + 8, ex = x0 + 34, ey = y0 + 9; R(sx + 1, sy, 8, 10, '#F6C445'); R(sx, sy + 1, 10, 8, '#F6C445'); [0, 1, 2].forEach(i => { for (let d = 0; d < 15 * a; d += 3) R(sx + 13 + d, sy + 1 + i * 4, 2, 1, '#FFE28A'); });
+          if (a > .4) { R(ex + 1, ey - 1, 7, 10, '#5C9BE8'); R(ex, ey, 9, 8, '#5C9BE8'); R(ex + 2, ey + 1, 3, 3, '#4FA36B'); R(ex + 5, ey + 5, 3, 2, '#4FA36B'); R(ex + 5, ey - 1, 3, 10, 'rgba(20,26,64,.45)'); [[7, -4], [6, -3], [1, 9], [0, 10]].forEach(q => R(ex + q[0], ey + q[1], 2, 1, CH)); }
+        }
+        const x = M - 31, joy = ph === 'done', top = bot(x, G, { hat: 'grad', arms: 'right', look: 1, eyes: joy ? 'joy' : '' }), w = still || ph !== 'work' ? 0 : Math.floor(T * 7) % 2; R(x + 17, top - 7 + w, 2, 6, WH);
       }
     },
     meet: {
